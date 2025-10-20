@@ -46,7 +46,7 @@ class Targets:
     def _apply_join(self, query, join, models):
         model = self.source_models[join['table']]
 
-        previous_model = models[models.index(model)-1]
+        previous_model = models[models.index(model) + 1]
         if 'switch' in join:
             if join['switch']:
                 previous_model = models[0]
