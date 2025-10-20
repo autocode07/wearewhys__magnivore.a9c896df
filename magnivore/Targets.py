@@ -9,17 +9,19 @@ class Targets:
         self.logger = logger
 
     def _apply_aggregation(self, query, joins):
+        """TODO: Implement this function"""
+        if 'aggregation' not in joins:
+            return query
+    
         model = self.source_models[joins['table']]
-        model_field = getattr(model,  joins['aggregation']['group'])
-        query = query.group_by(model_field)
-        aggregation = joins['aggregation']['function']
-        if aggregation == 'count':
-            aggregation_function = fn.Count(model_field)
-        condition = joins['aggregation']['condition']
-        if condition['operator'] == 'gt':
-            query = query.having(aggregation_function > condition['value'])
-        elif condition['operator'] == 'eq':
-            query = query.having(aggregation_function == condition['value'])
+        aggregation = joins['aggregation']
+    
+        if 'group_by' in aggregation:
+            group_fields = []
+            for field in aggregation['group_by']:
+                group_fields.append(getattr(model, field))
+            query = query.group_by(*group_fields)
+    
         return query
 
     def _apply_condition(self, query, joins):

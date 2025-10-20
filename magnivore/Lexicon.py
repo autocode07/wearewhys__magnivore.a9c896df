@@ -23,7 +23,10 @@ class Lexicon:
         """
         A shorthand for _dot and reduce.
         """
-        return reduce(cls._dot, rule_from.split('.'), target)
+        if not rule_from:
+            return target
+        attributes = rule_from.split('.')
+        return reduce(cls._dot, attributes, target)
 
     @classmethod
     def basic(cls, rule, target):
